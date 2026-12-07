@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172554">
+  <title>NMO Champions — Olympiad Practice</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="NMO Champions home"><span class="brand-mark">✦</span><span>NMO <b>CHAMPIONS</b><small>Learn • Practise • Shine</small></span></a>
+    <div class="top-actions"><span id="connection-status" class="status-pill">Demo mode</span><button id="parent-btn" class="quiet-btn">Parent view</button></div>
+  </header>
+
+  <main class="shell">
+    <section id="welcome-view" class="welcome-view">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">YOUR OLYMPIAD PRACTICE STUDIO</p>
+          <h1>Small steps.<br><span>Brilliant thinking.</span></h1>
+          <p class="hero-sub">Build confidence with carefully explained questions, one challenge at a time.</p>
+          <div class="hero-points"><span>✓ 25 questions per session</span><span>✓ Instant explanations</span><span>✓ Personal progress</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="trophy">🏆</div><div class="star star-a">✦</div><div class="star star-b">✧</div><div class="book book-a">📘</div><div class="book book-b">🧠</div></div>
+      </div>
+
+      <div class="setup-card">
+        <div class="section-heading"><div><p class="eyebrow">LET'S GET STARTED</p><h2>Who's practising today?</h2></div><span class="step-count">01 / 02</span></div>
+        <div class="profile-row">
+          <label class="field-label" for="student-select">Choose a learner</label>
+          <select id="student-select"></select>
+          <button id="add-student-btn" class="outline-btn">＋ Add learner</button>
+        </div>
+        <div id="new-student" class="new-student hidden"><input id="student-name" maxlength="20" placeholder="Enter a nickname (no full name needed)"><button id="save-student-btn" class="primary-btn">Save learner</button></div>
+        <div class="divider"></div>
+        <div class="section-heading compact"><div><p class="eyebrow">CHOOSE YOUR CHALLENGE</p><h2>What shall we practise?</h2></div><span class="step-count">02 / 02</span></div>
+        <div id="subject-grid" class="subject-grid">
+          <button class="subject-card selected" data-subject="Mixed"><span class="subject-icon">🌈</span><b>Mixed practice</b><small>All five areas</small></button>
+          <button class="subject-card" data-subject="Mathematics"><span class="subject-icon">➗</span><b>Mathematics</b><small>Numbers & operations</small></button>
+          <button class="subject-card" data-subject="Logical Reasoning"><span class="subject-icon">🧩</span><b>Logical reasoning</b><small>Patterns & thinking</small></button>
+          <button class="subject-card" data-subject="Science"><span class="subject-icon">🔬</span><b>Science</b><small>Explore the world</small></button>
+          <button class="subject-card" data-subject="English"><span class="subject-icon">📚</span><b>English</b><small>Words & language</small></button>
+          <button class="subject-card" data-subject="General Knowledge"><span class="subject-icon">🌍</span><b>General knowledge</b><small>Discover more</small></button>
+        </div>
+        <div class="start-row"><p>Every session contains <b>exactly 25 questions.</b><br><small>Recently practised questions are held back for five completed sessions.</small></p><button id="start-btn" class="primary-btn large">Start 25-question session <span>→</span></button></div>
+      </div>
+      <div class="dashboard-grid">
+        <article class="mini-card"><span class="mini-icon">📈</span><div><small>YOUR JOURNEY</small><b id="session-count">0 sessions completed</b><p>Every attempt helps you grow.</p></div></article>
+        <article class="mini-card"><span class="mini-icon">🎯</span><div><small>RECENT SCORE</small><b id="recent-score">Ready when you are</b><p>Focus on learning, not perfection.</p></div></article>
+        <article class="mini-card"><span class="mini-icon">📓</span><div><small>MISTAKE NOTEBOOK</small><b id="mistake-count">0 questions to revisit</b><p>Review tricky questions anytime.</p></div></article>
+      </div>
+    </section>
+
+    <section id="quiz-view" class="quiz-view hidden">
+      <div class="quiz-top"><button id="exit-quiz" class="quiet-btn">← Exit session</button><span id="quiz-subject" class="subject-tag">Mixed practice</span><span id="question-counter" class="counter">Question 1 of 25</span></div>
+      <div class="progress-track"><div id="progress-bar"></div></div>
+      <div class="quiz-layout">
+        <aside class="quiz-aside"><div class="aside-emoji">🧠</div><p class="eyebrow">YOUR CHALLENGE</p><h3>Think it through.</h3><p>Take your time. Read the explanation after every answer to understand the idea.</p><div class="difficulty-label">LEVEL <b id="difficulty">EASY</b></div></aside>
+        <article class="question-panel">
+          <div class="question-meta"><span id="question-topic">MATHEMATICS</span><span id="question-number">01</span></div>
+          <h2 id="question-text">Loading your question…</h2>
+          <div id="question-visual" class="question-visual hidden"></div>
+          <div id="options" class="options"></div>
+          <div id="feedback" class="feedback hidden" aria-live="polite"><div class="feedback-title"><span id="feedback-icon">✓</span><b id="feedback-heading">That's right!</b></div><p id="explanation"></p><p id="learning-tip" class="learning-tip"></p><button id="next-btn" class="primary-btn">Next question →</button></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="result-view" class="result-view hidden">
+      <div class="result-card"><div class="result-confetti">✦　✧　✦</div><div class="result-medal">🏆</div><p class="eyebrow">SESSION COMPLETE</p><h1>Look how far you've come!</h1><p id="result-subtitle">You completed your practice.</p><div class="score-ring"><strong id="final-score">0/25</strong><small>correct</small></div><div class="result-stats"><div><b id="correct-stat">0</b><small>Correct</small></div><div><b id="review-stat">0</b><small>To review</small></div><div><b>25</b><small>Questions</small></div></div><p class="encouragement" id="encouragement">Every question is a chance to learn.</p><button id="home-btn" class="primary-btn large">Back to practice home →</button></div>
+    </section>
+
+    <section id="parent-view" class="parent-view hidden">
+      <div class="page-heading"><button id="parent-back" class="quiet-btn">← Back</button><p class="eyebrow">GROWN-UP CORNER</p><h1>Learning progress</h1><p>Support steady progress with encouragement and review.</p></div>
+      <div class="parent-summary"><article class="mini-card"><div><small>COMPLETED SESSIONS</small><b id="parent-sessions">0</b></div></article><article class="mini-card"><div><small>AVERAGE SCORE</small><b id="parent-average">—</b></div></article><article class="mini-card"><div><small>QUESTIONS TO REVIEW</small><b id="parent-mistakes">0</b></div></article></div>
+      <div class="setup-card"><h2>Recent sessions</h2><div id="history-list" class="history-list"></div></div>
+      <div class="setup-card"><h2>Mistake notebook</h2><p class="muted">Questions answered incorrectly are collected here for revision.</p><div id="mistake-list" class="mistake-list"></div></div>
+      <p class="privacy-note">Learners use nicknames. This practice tool does not need a child's full name, school, date of birth or contact details.</p>
+    </section>
+  </main>
+  <footer><span>✦ NMO Champions</span><span>Curiosity is your superpower.</span></footer>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
